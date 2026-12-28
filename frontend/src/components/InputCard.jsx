@@ -36,23 +36,6 @@ function InputCard({
     onPDFUpload(e.target.files[0]);
 }}
             />
-            <input
-    type="text"
-    value={url}
-    onChange={(e) => setUrl(e.target.value)}
-    placeholder="https://example.com/privacy"
-    className="
-        w-full
-        rounded-2xl
-        border border-white/10
-        bg-black/20
-        p-5
-        text-white
-        placeholder:text-slate-500
-        outline-none
-        focus:border-emerald-400
-    "
-/>
             {/* Tabs */}
 
             <div className="flex gap-3 mb-6">

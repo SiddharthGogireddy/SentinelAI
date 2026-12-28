@@ -11,7 +11,13 @@ def highlight_pdf(input_path, output_path, results):
         "low": (0, 1, 0),       # Green
     }
 
+    severity = ["low", "medium", "high"]
+
     for result in results:
+
+        # Only text with a risk is highlighted.
+        if not result["alerts"]:
+            continue
 
         clause = result["clause"]
         page_number = result["page"] - 1
@@ -20,15 +26,11 @@ def highlight_pdf(input_path, output_path, results):
 
         matches = page.search_for(clause)
 
-        risk_level = "low"
-
-        if result["alerts"]:
-            risk_level = result["alerts"][0]["level"].lower()
-
-        color = colors.get(
-            risk_level,
-            (0, 1, 0)
-        )
+        # A clause with several risks gets the color of the most serious one.
+        color = colors[max(
+            (alert["level"].lower() for alert in result["alerts"]),
+            key=severity.index
+        )]
 
         for rect in matches:
 

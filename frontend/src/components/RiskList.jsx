@@ -4,9 +4,13 @@ import { useState } from "react";
 function RiskList({ results, uploadedPDF, onDownload }) {
     const [explanations, setExplanations] = useState({});
     const [loadingExplanation, setLoadingExplanation] = useState({});
+    const [explanationErrors, setExplanationErrors] = useState({});
     async function handleExplain(clause, labels, key) {
 
-    if (explanations[key]) return;
+    setExplanationErrors(prev => ({
+        ...prev,
+        [key]: null,
+    }));
 
     setLoadingExplanation(prev => ({
         ...prev,
@@ -28,6 +32,13 @@ function RiskList({ results, uploadedPDF, onDownload }) {
     } catch (error) {
 
         console.error(error);
+
+        // The previous explanation, if any, stays on screen.
+        setExplanationErrors(prev => ({
+            ...prev,
+            [key]: error.response?.data?.detail
+                || "Couldn't reach the SentinelAI backend.",
+        }));
 
     } finally {
 
@@ -59,6 +70,26 @@ function RiskList({ results, uploadedPDF, onDownload }) {
     
    return (
     <div className="space-y-4">
+
+        {uploadedPDF && (
+            <div className="flex justify-center">
+                <button
+                    onClick={onDownload}
+                    className="
+                        rounded-xl
+                        bg-red-500
+                        px-6
+                        py-3
+                        font-semibold
+                        text-white
+                        hover:bg-red-400
+                        transition
+                    "
+                >
+                    Download Highlighted PDF
+                </button>
+            </div>
+        )}
 
         {results.flatMap((result, resultIndex) =>
             result.alerts.map((alert, alertIndex) => {
@@ -159,8 +190,9 @@ function RiskList({ results, uploadedPDF, onDownload }) {
 )}
 
                        
-                            <div className="flex justify-start">
+                            <div className="flex flex-col items-start">
    <button
+    disabled={loadingExplanation[key]}
     onClick={() =>
         handleExplain(
             result.clause,
@@ -179,6 +211,7 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         text-cyan-300
         transition-all
         hover:bg-cyan-500/20
+        disabled:opacity-50
     "
 >
     {loadingExplanation[key]
@@ -187,24 +220,10 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         ? "Regenerate Explanation"
         : "Explain with AI"}
 </button>
-{uploadedPDF && results.length > 0 && (
-    <div className="flex justify-center">
-        <button
-            onClick={onDownload}
-            className="
-                rounded-xl
-                bg-red-500
-                px-6
-                py-3
-                font-semibold
-                text-white
-                hover:bg-red-400
-                transition
-            "
-        >
-            Download Highlighted PDF
-        </button>
-    </div>
+{explanationErrors[key] && (
+    <p role="alert" className="mt-3 text-sm text-red-300">
+        {explanationErrors[key]}
+    </p>
 )}
 {explanations[key] && (
     <div className="

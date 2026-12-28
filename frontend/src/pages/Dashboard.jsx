@@ -27,6 +27,7 @@ function Dashboard() {
     try {
         const response = await analyzeText(text);
         console.log(response);
+        setUploadedPDF(null);
         setResults(response.data.results);
         setSummary(response.data.summary);
 
@@ -41,11 +42,11 @@ function Dashboard() {
         if (!file) return;
 
         setLoading(true);
-        setUploadedPDF(file);
         try {
             console.log("Uploading file:", file);
             const response = await uploadPDF(file);
             console.log(JSON.stringify(response, null, 2));
+            setUploadedPDF(file);
             setResults(response.data.results);
             setSummary(response.data.summary);
             
@@ -91,6 +92,7 @@ function Dashboard() {
 
         const response = await analyzeURL(url);
 
+        setUploadedPDF(null);
         setResults(response.data.results);
         setSummary(response.data.summary);
 
@@ -137,13 +139,15 @@ function Dashboard() {
     url={url}
     setUrl={setUrl}
     onURLAnalyze={handleURL}
-    uploadedPDF={uploadedPDF}
-    onDownload={handleDownload}
 />
 
                     <SummaryCards summary={summary} />
 
-                    <RiskList results={results} />
+                    <RiskList
+                        results={results}
+                        uploadedPDF={uploadedPDF}
+                        onDownload={handleDownload}
+                    />
 
                 </div>
 
