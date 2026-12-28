@@ -28,19 +28,56 @@ RULES = {
         "share information",
     ],
 }
-def suggest_labels(clause: str):
 
-    clause = clause.lower()
+# "We do not access your camera" should not be flagged.
+NEGATION = re.compile(
+    r"\b(?:do not|don't|does not|doesn't|will not|won't|cannot|can't|never)\b(?!\s+only\b)"
+)
+
+# Words that cancel the negation: "we do not use your camera without consent"
+# still means the camera can be used.
+EXCEPTION = re.compile(r"\b(?:unless|except|without|until|other than)\b")
+
+# "If you do not allow location access..." is a condition, not a promise.
+CONDITION = re.compile(r"\b(?:if|when|where)\s+(?:you|we|they)\s*$")
+
+SEGMENT = re.compile(r"[.;!?]\s+|\n+|,?\s*\b(?:but|however|although)\b")
+
+PATTERNS = {
+    label: re.compile(
+        r"\b(?:" + "|".join(re.escape(k) for k in keywords) + r")(?:s|es)?\b"
+    )
+    for label, keywords in RULES.items()
+}
+
+
+def is_negated(segment: str, position: int) -> bool:
+    """
+    True if the keyword at `position` is something the policy says it won't do.
+    """
+
+    if EXCEPTION.search(segment):
+        return False
+
+    return any(
+        not CONDITION.search(segment[:match.start()])
+        for match in NEGATION.finditer(segment[:position])
+    )
+
+
+def suggest_labels(clause: str) -> list[str]:
+
+    segments = SEGMENT.split(clause.lower().replace("\u2019", "'"))
 
     labels = []
 
-    for label, keywords in RULES.items():
+    for label, pattern in PATTERNS.items():
 
-        for keyword in keywords:
-
-            if keyword in clause:
-
-                labels.append(label)
-                break
+        if any(
+            not is_negated(segment, match.start())
+            for segment in segments
+            for match in pattern.finditer(segment)
+        ):
+            labels.append(label)
 
     return labels
