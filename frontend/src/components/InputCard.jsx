@@ -1,6 +1,5 @@
 import { FileText, Upload, Globe } from "lucide-react";
 import { useState } from "react";
-import { handlePDF,handleAnalyze } from "../services/api";
 function InputCard({
     text,
     setText,
@@ -25,15 +24,6 @@ function InputCard({
                 p-6
             "
         >
-            <InputCard
-    text={text}
-    setText={setText}
-    url={url}
-    setUrl={setUrl}
-    loading={loading}
-    onAnalyze={handleAnalyze}
-    onPDFUpload={handlePDF}
-/>
             {/* Hidden PDF Input */}
 
             <input

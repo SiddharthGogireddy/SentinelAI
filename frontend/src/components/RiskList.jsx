@@ -60,11 +60,17 @@ function RiskList({ results, uploadedPDF, onDownload }) {
    return (
     <div className="space-y-4">
 
-        {results.flatMap(result =>
-            result.alerts.map((alert, index) => (
+        {results.flatMap((result, resultIndex) =>
+            result.alerts.map((alert, alertIndex) => {
+
+                // Includes the clause so that a new analysis never shows
+                // an explanation left over from the previous one.
+                const key = `${resultIndex}-${alertIndex}-${result.clause}`;
+
+                return (
 
                 <div
-                    key={index}
+                    key={key}
                     className="
                         rounded-2xl
                         border border-white/10
@@ -159,7 +165,7 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         handleExplain(
             result.clause,
             result.labels,
-            index
+            key
         )
     }
     className="
@@ -175,9 +181,9 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         hover:bg-cyan-500/20
     "
 >
-    {loadingExplanation[index]
+    {loadingExplanation[key]
         ? "Generating..."
-        : explanations[index]
+        : explanations[key]
         ? "Regenerate Explanation"
         : "Explain with AI"}
 </button>
@@ -200,7 +206,7 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         </button>
     </div>
 )}
-{explanations[index] && (
+{explanations[key] && (
     <div className="
         mt-4
         rounded-xl
@@ -213,7 +219,7 @@ function RiskList({ results, uploadedPDF, onDownload }) {
         </p>
 
         <p className="text-sm leading-relaxed text-slate-300">
-            {explanations[index]}
+            {explanations[key]}
         </p>
     </div>
 )}
@@ -222,7 +228,8 @@ function RiskList({ results, uploadedPDF, onDownload }) {
                     </div>
                 </div>
 
-            ))
+                );
+            })
         )}
 
     </div>
