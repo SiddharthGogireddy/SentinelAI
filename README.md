@@ -6,10 +6,7 @@ SentinelAI reads privacy policies and terms of service and shows the risky parts
 
 It runs on your own computer. Policies are not sent to a cloud AI service.
 
-<!-- Screenshot 1: the start page. Save as screenshots/start.png, then uncomment:
-![SentinelAI start page](screenshots/start.png)
--->
-*Screenshot 1: start page (to be added)*
+![Findings with model and rule badges](screenshots/findings.png)
 
 ## What it does
 
@@ -19,15 +16,11 @@ It runs on your own computer. Policies are not sent to a cloud AI service.
 - **Marks up PDFs:** download your PDF with the risky clauses highlighted.
 - **Explains findings:** a local LLM can explain any finding in plain English (optional, needs Ollama).
 
-<!-- Screenshot 2: findings with a Model badge and a Rule badge. Save as screenshots/findings.png, then uncomment:
-![Findings with model and rule badges](screenshots/findings.png)
--->
-*Screenshot 2: findings with "Model" and "Rule" badges (to be added)*
+![SentinelAI start page](screenshots/start.png)
 
-<!-- Screenshot 3: a highlighted PDF. Save as screenshots/pdf.png, then uncomment:
 ![PDF with highlighted clauses](screenshots/pdf.png)
--->
-*Screenshot 3: a highlighted PDF (to be added)*
+
+*An example page from PwC's public privacy statement. It was picked because its highlights are correct. The app also makes mistakes, so always read the clause yourself.*
 
 ## How it works
 
@@ -135,7 +128,7 @@ DistilBERT's lead over TF-IDF was too small to be sure of, so the simpler and fa
 
 ### Limits
 
-- **"We do not share" is often misread.** In cross-validation, the model wrongly flagged 27 of 55 segments that say data is not shared. The app adds a note to some of these clauses but still flags them.
+- **"We do not share" is often misread.** In cross-validation, the model wrongly flagged 27 of 55 segments that say data is not shared. The app still flags these clauses, but some get a note and a "Needs review" badge instead of "High".
 - **It misses things.** No finding does not mean no risk. This is not legal advice.
 - **The model score is not a probability.** Use it only to compare findings of the same type.
 - **The training data is old.** It covers US website policies from around 2015, so results may differ for newer policies and mobile apps.

@@ -5,10 +5,11 @@ def highlight_pdf(input_path, output_path, results):
 
     doc = fitz.open(input_path)
 
+    # Light shades, so black text stays easy to read.
     colors = {
-        "high": (1, 0, 0),      # Red
-        "medium": (1, 1, 0),    # Yellow
-        "low": (0, 1, 0),       # Green
+        "high": (1, 0.75, 0.75),    # Light red
+        "medium": (1, 0.95, 0.55),  # Light yellow
+        "low": (0.75, 0.95, 0.75),  # Light green
     }
 
     severity = ["low", "medium", "high"]

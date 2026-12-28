@@ -11,7 +11,7 @@ border
 border-red-500/20
 bg-red-500/5
 backdrop-blur-xl
-p-5
+p-6
 transition-all
 duration-300
 hover:-translate-y-1
@@ -42,7 +42,7 @@ hover:shadow-xl
                 </div>
             </div>
 
-            <div className="rounded-3xl border border-green-500/20 bg-emerald-500/5 p-6 backdrop-blur-xl transition-all
+            <div className="rounded-2xl border border-green-500/20 bg-emerald-500/5 p-6 backdrop-blur-xl transition-all
 duration-300
 hover:-translate-y-1
 hover:shadow-xl
@@ -50,10 +50,10 @@ hover:shadow-xl
                 <div className="flex items-center justify-between">
                     <div>
                         <p className="text-green-300">Low Risk</p>
-                        <h1 className="mt-1 text-3xl font-bold">{summary.low}</h1>
+                        <h1 className="mt-2 text-4xl font-bold">{summary.low}</h1>
                     </div>
 
-                    <ShieldCheck className="h-8 w-8 text-emerald-300" />
+                    <ShieldCheck className="h-10 w-10 text-emerald-300" />
                 </div>
             </div>
 

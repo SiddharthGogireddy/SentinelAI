@@ -174,14 +174,18 @@ function RiskList({ results, uploadedPDF, onDownload }) {
                             
                             <span
                                 className={`rounded-full px-4 py-1 text-sm font-semibold ${
-                                    alert.level === "High"
+                                    alert.note
+                                        ? "bg-violet-500/20 text-violet-300"
+                                        : alert.level === "High"
                                         ? "bg-red-500/20 text-red-300"
                                         : alert.level === "Medium"
                                         ? "bg-yellow-500/20 text-yellow-300"
                                         : "bg-emerald-500/20 text-emerald-300"
                                 }`}
                             >
-                                {alert.level}
+                                {/* The clause also says data is not shared,
+                                    so "High" alone could be misleading. */}
+                                {alert.note ? "Needs review" : alert.level}
                             </span>
 
                         </div>

@@ -80,6 +80,8 @@ def test_pdf_highlights_only_risks_in_the_most_serious_color(tmp_path):
 
     page = fitz.open(tmp_path / "out.pdf")[0]
     marked = [
-        (page.get_textbox(a.rect).strip(), tuple(a.colors["stroke"])) for a in page.annots()
+        (page.get_textbox(a.rect).strip(), a.colors["stroke"]) for a in page.annots()
     ]
-    assert marked == [(texts[0], (1, 0, 0)), (texts[2], (0, 1, 0))]
+    assert [text for text, _ in marked] == [texts[0], texts[2]]
+    assert marked[0][1] == pytest.approx((1, 0.75, 0.75))    # light red
+    assert marked[1][1] == pytest.approx((0.75, 0.95, 0.75))  # light green
