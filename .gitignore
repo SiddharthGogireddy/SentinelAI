@@ -28,3 +28,9 @@ ml/datasets/raw/
 
 # Node
 node_modules/
+
+# OPP-115 dataset (non-commercial licence, never commit) and anything derived from it
+ai/datasets/raw/OPP-115*
+ai/datasets/processed/opp115/
+ai/models/
+.venv-gpu/

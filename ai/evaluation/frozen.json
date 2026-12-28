@@ -1,0 +1,121 @@
+{
+ "frozen_at": "2026-12-28 19:09:46",
+ "labels": [
+  "location",
+  "cookies",
+  "device_information",
+  "payment_information",
+  "analytics",
+  "third_party_sharing"
+ ],
+ "test_companies": [
+  "1050_honda.com",
+  "1089_freep.com",
+  "1164_acbj.com",
+  "1252_cincymuseum.org",
+  "144_style.com",
+  "1713_latinpost.com",
+  "303_reddit.com",
+  "32_voxmedia.com",
+  "359_vikings.com",
+  "456_boardgamegeek.com",
+  "481_fredericknewspost.com",
+  "503_buffalowildwings.com",
+  "571_abita.com",
+  "584_communitycoffee.com",
+  "686_military.com",
+  "746_kraftrecipes.com",
+  "777_education.jlab.org",
+  "82_sheknows.com",
+  "856_sciencemag.org",
+  "862_disinfo.com",
+  "898_uptodate.com",
+  "907_earthkam.org",
+  "928_stlouisfed.org"
+ ],
+ "tfidf": {
+  "settings": {
+   "ngrams": 2,
+   "C": 10,
+   "class_weight": "balanced",
+   "characters": true
+  },
+  "thresholds": [
+   0.52,
+   0.49,
+   0.53,
+   0.61,
+   0.51,
+   0.47
+  ],
+  "cv_macro_f1": 0.7566474990373354
+ },
+ "distilbert": {
+  "settings": {
+   "lr": 5e-05,
+   "planned_epochs": 6,
+   "stop_epoch": 6
+  },
+  "thresholds": [
+   0.32,
+   0.22,
+   0.44,
+   0.24,
+   0.21,
+   0.2
+  ],
+  "cv_macro_f1": 0.8093140336453218,
+  "base": "distilbert-base-uncased",
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "scored_seed": 42,
+  "max_tokens": 512,
+  "overlap": 128
+ },
+ "llm": {
+  "settings": {
+   "strict": true,
+   "examples": [
+    "883_ted.com#11",
+    "70_meredith.com#29",
+    "541_ifsa-butler.org#1",
+    "186_abcnews.com#6",
+    "919_uh.edu#5",
+    "517_kaleidahealth.org#31",
+    "1545_taylorswift.com#26",
+    "1419_miaminewtimes.com#13"
+   ]
+  },
+  "tuned": false,
+  "model": "llama3.2:3b",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "invalid_reply_counts_as": "no labels"
+ },
+ "score": {
+  "main": "macro-F1 over the 6 labels",
+  "interval": "95%, 10000 bootstrap resamples of test companies, seed 42",
+  "choice": "Start with the first model in order. Move to a later one only if the 95% interval of its macro-F1 gain is above zero.",
+  "order": [
+   "rules",
+   "tfidf",
+   "distilbert",
+   "llm"
+  ],
+  "mistakes": "5 random wrong label decisions per main method, seed 42"
+ },
+ "sha256": {
+  "ai/evaluation/data.py": "29deda88084980271bb9427aacbc7046c41e3ed80d383027c233986e514edccc",
+  "ai/evaluation/metrics.py": "efbe959af295c4433e9503402b4a637b3662f3126ed69b3b097b2c1c657ade83",
+  "ai/evaluation/models.py": "bbc95c94992e60d4ee6c0573bc1dee06a0bac4551143d22841bde15aabb05317",
+  "ai/evaluation/run.py": "d802ca1d63a1c1856c40b68ba8346493963d95bef196f2c3bb5f8aca87af8393",
+  "ai/evaluation/splits.json": "2cc0f11f3bc68bff8982cb2ed1626b2b0804f41769f4f66aa08312d2c534a190",
+  "backend/annotation/label_suggester.py": "473bb85a3659449250133af25cdb6d3bf9fda3d32e399b428147ac3cb7c6deee",
+  "ai/models/opp115/tfidf.pkl": "d9462751f687842dd8f1db15d1099c02a3a3b34337ba366c87e492e2935c89e3",
+  "ai/models/opp115/distilbert-42/model.safetensors": "ffbff9fdaab2b795b2bc619302319c3f30eef611fb42a4f82826ed7218acd47f",
+  "ai/models/opp115/distilbert-43/model.safetensors": "1b42a9c259668fe3514cee24e9c19c1d3c89670b102bb2deac92f72f9dcba014",
+  "ai/models/opp115/distilbert-44/model.safetensors": "cdc0c40e75dbc7d0e94d817528c59f1a2959c820aa70fa71b5cd1b38d46ae3e4"
+ }
+}

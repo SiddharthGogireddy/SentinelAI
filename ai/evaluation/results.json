@@ -1,0 +1,574 @@
+{
+ "chosen": "tfidf",
+ "steps": [
+  {
+   "from": "rules",
+   "to": "tfidf",
+   "gain_95": [
+    0.1708309230497263,
+    0.32844115306615157
+   ],
+   "switch": true
+  },
+  {
+   "from": "tfidf",
+   "to": "distilbert",
+   "gain_95": [
+    -0.013139822808383453,
+    0.06597753349257704
+   ],
+   "switch": false
+  },
+  {
+   "from": "tfidf",
+   "to": "llm",
+   "gain_95": [
+    -0.30563434016151453,
+    -0.18836027583771586
+   ],
+   "switch": false
+  }
+ ],
+ "steps_resampling_families": [
+  {
+   "from": "rules",
+   "to": "tfidf",
+   "gain_95": [
+    0.18738788971582718,
+    0.3357711307477446
+   ],
+   "switch": true
+  },
+  {
+   "from": "tfidf",
+   "to": "distilbert",
+   "gain_95": [
+    -0.00761280286331357,
+    0.07222920883012071
+   ],
+   "switch": false
+  },
+  {
+   "from": "tfidf",
+   "to": "llm",
+   "gain_95": [
+    -0.3003683375757403,
+    -0.1845454407636987
+   ],
+   "switch": false
+  }
+ ],
+ "test_segments": 717,
+ "agreed_segments": 602,
+ "sharing_denied_segments": 17,
+ "methods": {
+  "rules": {
+   "macro_f1": 0.5214449032210287,
+   "macro_f1_95": [
+    0.44534604219078566,
+    0.5771829419486635
+   ],
+   "macro_f1_95_families": [
+    0.40093915706351,
+    0.5770688486374034
+   ],
+   "macro_f1_agreed_only": 0.5267622653236298,
+   "sharing_flagged_when_denied": 2,
+   "labels": {
+    "location": {
+     "precision": 0.6190476190476191,
+     "recall": 0.5909090909090909,
+     "f1": 0.6046511627906976,
+     "support": 22.0,
+     "f1_95": [
+      0.2962962962962963,
+      0.7692307692307693
+     ]
+    },
+    "cookies": {
+     "precision": 0.6875,
+     "recall": 0.9016393442622951,
+     "f1": 0.7801418439716312,
+     "support": 61.0,
+     "f1_95": [
+      0.6783625730994152,
+      0.8484848484848485
+     ]
+    },
+    "device_information": {
+     "precision": 0.3761467889908257,
+     "recall": 0.8913043478260869,
+     "f1": 0.5290322580645161,
+     "support": 46.0,
+     "f1_95": [
+      0.3854142775229358,
+      0.672
+     ]
+    },
+    "payment_information": {
+     "precision": 0.4791666666666667,
+     "recall": 0.9583333333333334,
+     "f1": 0.6388888888888888,
+     "support": 24.0,
+     "f1_95": [
+      0.5,
+      0.7457753604857069
+     ]
+    },
+    "analytics": {
+     "precision": 0.6,
+     "recall": 0.09375,
+     "f1": 0.16216216216216217,
+     "support": 64.0,
+     "f1_95": [
+      0.02856136820925554,
+      0.33766233766233766
+     ]
+    },
+    "third_party_sharing": {
+     "precision": 0.5454545454545454,
+     "recall": 0.3333333333333333,
+     "f1": 0.41379310344827586,
+     "support": 144.0,
+     "f1_95": [
+      0.3560573959938367,
+      0.48
+     ]
+    }
+   },
+   "ms_median": 0.2590000003692694,
+   "ms_mean": 0.30168758719891464,
+   "ms_95th": 0.6726400006300536,
+   "invalid_replies": 0
+  },
+  "tfidf": {
+   "macro_f1": 0.7659768500937773,
+   "macro_f1_95": [
+    0.6979668252411505,
+    0.8273661488563034
+   ],
+   "macro_f1_95_families": [
+    0.6897744596714169,
+    0.8243002909088215
+   ],
+   "macro_f1_agreed_only": 0.7929187879867136,
+   "sharing_flagged_when_denied": 5,
+   "labels": {
+    "location": {
+     "precision": 0.6521739130434783,
+     "recall": 0.6818181818181818,
+     "f1": 0.6666666666666666,
+     "support": 22.0,
+     "f1_95": [
+      0.4666666666666667,
+      0.7619047619047619
+     ]
+    },
+    "cookies": {
+     "precision": 0.8548387096774194,
+     "recall": 0.8688524590163934,
+     "f1": 0.8617886178861789,
+     "support": 61.0,
+     "f1_95": [
+      0.7663551401869159,
+      0.9400042735042734
+     ]
+    },
+    "device_information": {
+     "precision": 0.8333333333333334,
+     "recall": 0.7608695652173914,
+     "f1": 0.7954545454545454,
+     "support": 46.0,
+     "f1_95": [
+      0.7272727272727273,
+      0.8666666666666667
+     ]
+    },
+    "payment_information": {
+     "precision": 0.76,
+     "recall": 0.7916666666666666,
+     "f1": 0.7755102040816326,
+     "support": 24.0,
+     "f1_95": [
+      0.5818076109936575,
+      1.0
+     ]
+    },
+    "analytics": {
+     "precision": 0.704225352112676,
+     "recall": 0.78125,
+     "f1": 0.7407407407407407,
+     "support": 64.0,
+     "f1_95": [
+      0.6605461312099706,
+      0.8053691275167785
+     ]
+    },
+    "third_party_sharing": {
+     "precision": 0.7116564417177914,
+     "recall": 0.8055555555555556,
+     "f1": 0.755700325732899,
+     "support": 144.0,
+     "f1_95": [
+      0.6859496673329952,
+      0.8131147540983606
+     ]
+    }
+   },
+   "ms_median": 3.9772000000084518,
+   "ms_mean": 4.259692050201395,
+   "ms_95th": 6.515319999016353,
+   "invalid_replies": 0
+  },
+  "distilbert": {
+   "macro_f1": 0.7940851763924389,
+   "macro_f1_95": [
+    0.7337065632725709,
+    0.8527937435950363
+   ],
+   "macro_f1_95_families": [
+    0.724739228617318,
+    0.8579756673362711
+   ],
+   "macro_f1_agreed_only": 0.8329043099029994,
+   "sharing_flagged_when_denied": 3,
+   "labels": {
+    "location": {
+     "precision": 0.7777777777777778,
+     "recall": 0.6363636363636364,
+     "f1": 0.7,
+     "support": 22.0,
+     "f1_95": [
+      0.4444444444444444,
+      0.8421052631578947
+     ]
+    },
+    "cookies": {
+     "precision": 0.8939393939393939,
+     "recall": 0.9672131147540983,
+     "f1": 0.9291338582677166,
+     "support": 61.0,
+     "f1_95": [
+      0.8723404255319149,
+      0.9752066115702479
+     ]
+    },
+    "device_information": {
+     "precision": 0.8478260869565217,
+     "recall": 0.8478260869565217,
+     "f1": 0.8478260869565217,
+     "support": 46.0,
+     "f1_95": [
+      0.7659574468085106,
+      0.9285714285714286
+     ]
+    },
+    "payment_information": {
+     "precision": 0.5833333333333334,
+     "recall": 0.875,
+     "f1": 0.7,
+     "support": 24.0,
+     "f1_95": [
+      0.5714285714285714,
+      0.9
+     ]
+    },
+    "analytics": {
+     "precision": 0.7051282051282052,
+     "recall": 0.859375,
+     "f1": 0.7746478873239436,
+     "support": 64.0,
+     "f1_95": [
+      0.6724137931034483,
+      0.863013698630137
+     ]
+    },
+    "third_party_sharing": {
+     "precision": 0.7590361445783133,
+     "recall": 0.875,
+     "f1": 0.8129032258064516,
+     "support": 144.0,
+     "f1_95": [
+      0.7647058823529411,
+      0.8579718901878366
+     ]
+    }
+   },
+   "ms_median": 10.715099999288213,
+   "ms_mean": 13.486048117170878,
+   "ms_95th": 24.74723999948764,
+   "invalid_replies": 0
+  },
+  "llm": {
+   "macro_f1": 0.5205808214084972,
+   "macro_f1_95": [
+    0.4595959757788681,
+    0.5871082136511323
+   ],
+   "macro_f1_95_families": [
+    0.45796730159430804,
+    0.5879525619849075
+   ],
+   "macro_f1_agreed_only": 0.5295687240794855,
+   "sharing_flagged_when_denied": 3,
+   "labels": {
+    "location": {
+     "precision": 0.23863636363636365,
+     "recall": 0.9545454545454546,
+     "f1": 0.38181818181818183,
+     "support": 22.0,
+     "f1_95": [
+      0.2127659574468085,
+      0.5426356589147286
+     ]
+    },
+    "cookies": {
+     "precision": 0.32432432432432434,
+     "recall": 0.9836065573770492,
+     "f1": 0.4878048780487805,
+     "support": 61.0,
+     "f1_95": [
+      0.3886630082314792,
+      0.5738414969730324
+     ]
+    },
+    "device_information": {
+     "precision": 0.2608695652173913,
+     "recall": 0.9130434782608695,
+     "f1": 0.4057971014492754,
+     "support": 46.0,
+     "f1_95": [
+      0.3121951219512195,
+      0.5052631578947369
+     ]
+    },
+    "payment_information": {
+     "precision": 0.42105263157894735,
+     "recall": 1.0,
+     "f1": 0.5925925925925926,
+     "support": 24.0,
+     "f1_95": [
+      0.49056603773584906,
+      0.6842105263157895
+     ]
+    },
+    "analytics": {
+     "precision": 0.5483870967741935,
+     "recall": 0.796875,
+     "f1": 0.6496815286624203,
+     "support": 64.0,
+     "f1_95": [
+      0.5734242424242424,
+      0.725
+     ]
+    },
+    "third_party_sharing": {
+     "precision": 0.4459016393442623,
+     "recall": 0.9444444444444444,
+     "f1": 0.6057906458797327,
+     "support": 144.0,
+     "f1_95": [
+      0.5542168674698795,
+      0.6606067461949815
+     ]
+    }
+   },
+   "ms_median": 632.0255000009638,
+   "ms_mean": 633.5837135286392,
+   "ms_95th": 682.9153999995469,
+   "invalid_replies": 0
+  }
+ },
+ "pairs": {
+  "tfidf minus rules": {
+   "gain": 0.2445319468727486,
+   "95": [
+    0.1708309230497263,
+    0.32844115306615157
+   ]
+  },
+  "distilbert minus rules": {
+   "gain": 0.27264027317141026,
+   "95": [
+    0.2072114112972278,
+    0.3535441411343762
+   ]
+  },
+  "llm minus rules": {
+   "gain": -0.0008640818125315031,
+   "95": [
+    -0.0544262036286631,
+    0.06322393614325086
+   ]
+  },
+  "distilbert minus tfidf": {
+   "gain": 0.028108326298661668,
+   "95": [
+    -0.013139822808383453,
+    0.06597753349257704
+   ]
+  },
+  "llm minus tfidf": {
+   "gain": -0.2453960286852801,
+   "95": [
+    -0.30563434016151453,
+    -0.18836027583771586
+   ]
+  },
+  "llm minus distilbert": {
+   "gain": -0.27350435498394177,
+   "95": [
+    -0.3421634882008465,
+    -0.20756286505534813
+   ]
+  }
+ },
+ "distilbert_cpu_ms_median": 55.632549999245384,
+ "distilbert_seed_macro_f1": {
+  "42": 0.7940851763924389,
+  "43": 0.8072201738748307,
+  "44": 0.8034062121281295
+ },
+ "mistakes": [
+  {
+   "method": "rules",
+   "id": "82_sheknows.com#3",
+   "label": "device_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "rules",
+   "id": "303_reddit.com#27",
+   "label": "device_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": true
+  },
+  {
+   "method": "rules",
+   "id": "686_military.com#6",
+   "label": "location",
+   "kind": "missed",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "rules",
+   "id": "1089_freep.com#26",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "rules",
+   "id": "303_reddit.com#26",
+   "label": "device_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "tfidf",
+   "id": "928_stlouisfed.org#11",
+   "label": "third_party_sharing",
+   "kind": "missed",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "tfidf",
+   "id": "1050_honda.com#55",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "tfidf",
+   "id": "303_reddit.com#50",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "tfidf",
+   "id": "746_kraftrecipes.com#13",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "tfidf",
+   "id": "686_military.com#35",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "distilbert",
+   "id": "303_reddit.com#30",
+   "label": "location",
+   "kind": "false alarm",
+   "one_annotator_agreed": true
+  },
+  {
+   "method": "distilbert",
+   "id": "82_sheknows.com#4",
+   "label": "device_information",
+   "kind": "missed",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "distilbert",
+   "id": "303_reddit.com#15",
+   "label": "third_party_sharing",
+   "kind": "missed",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "distilbert",
+   "id": "1713_latinpost.com#14",
+   "label": "third_party_sharing",
+   "kind": "false alarm",
+   "one_annotator_agreed": true
+  },
+  {
+   "method": "distilbert",
+   "id": "1164_acbj.com#9",
+   "label": "payment_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "llm",
+   "id": "32_voxmedia.com#6",
+   "label": "cookies",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "llm",
+   "id": "144_style.com#6",
+   "label": "payment_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": true
+  },
+  {
+   "method": "llm",
+   "id": "303_reddit.com#11",
+   "label": "device_information",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "llm",
+   "id": "303_reddit.com#10",
+   "label": "location",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  },
+  {
+   "method": "llm",
+   "id": "746_kraftrecipes.com#15",
+   "label": "cookies",
+   "kind": "false alarm",
+   "one_annotator_agreed": false
+  }
+ ]
+}
