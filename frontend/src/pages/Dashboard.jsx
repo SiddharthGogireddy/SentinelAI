@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import InputCard from "../components/InputCard";
 import SummaryCards from "../components/SummaryCards";
+import CoverageNote from "../components/CoverageNote";
 import RiskList from "../components/RiskList";
 
 function Dashboard() {
@@ -162,6 +163,8 @@ function Dashboard() {
                     )}
 
                     <SummaryCards summary={summary} />
+
+                    <CoverageNote />
 
                     <RiskList
                         results={results}

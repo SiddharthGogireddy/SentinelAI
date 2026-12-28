@@ -10,7 +10,7 @@ It runs on your own computer. Policies are not sent to a cloud AI service.
 
 ## What it does
 
-- **Finds 12 types of risk:** camera, microphone, location, contacts, photos, storage, clipboard, cookies, analytics, device information, payment information and third-party sharing.
+- **Finds 10 types of risk:** camera, microphone, location, contacts, photos, cookies, analytics, device information, payment information and third-party sharing.
 - **Shows the evidence:** each finding has the exact clause, with the most relevant sentence highlighted.
 - **Says how it was found:** a "Model" badge with the model's score, or a "Rule" badge with the matched keyword.
 - **Marks up PDFs:** download your PDF with the risky clauses highlighted.
@@ -29,7 +29,7 @@ Text, URL or PDF
       ↓
 Split into paragraphs
       ↓
-Trained model (6 labels) + keyword rules (6 labels)
+Trained model (6 labels) + rules (4 labels)
       ↓
 Risk levels, evidence and summary
       ↓
@@ -39,9 +39,9 @@ Optional explanation from a local LLM
 | Found by | Risk types |
 |---|---|
 | Trained model (TF-IDF + logistic regression) | location, cookies, device information, payment information, analytics, third-party sharing |
-| Keyword rules | camera, microphone, contacts, photos, storage, clipboard |
+| Rules that look for access to your device or data | camera, microphone, contacts, photos |
 
-The model is not in this repository because of its training data's license. **Without it, the app still works:** keyword rules cover all 12 types, and the app shows a notice.
+The model is not in this repository because of its training data's license. **Without it, the app still works:** rules cover all 10 types, and the app shows a notice.
 
 ## Setup
 
@@ -133,7 +133,7 @@ DistilBERT's lead over TF-IDF was too small to be sure of, so the simpler and fa
 - **The model score is not a probability.** Use it only to compare findings of the same type.
 - **The training data is old.** It covers US website policies from around 2015, so results may differ for newer policies and mobile apps.
 - **The rules were not written for the dataset's definitions.** Part of their lower score comes from that.
-- **Six risk types have no accuracy score.** The dataset has no matching labels for the ones found by rules.
+- **The rules for camera, microphone, contacts and photos miss more than they find.** On 5 unseen policies, 19 of 24 matches were correct, and 19 of 47 real mentions were found. One AI assistant wrote the rules and judged the matches, and nobody has checked its verdicts. See the [short report](ai/evaluation/ACCESS_RULES.md).
 - **PDFs:** a paragraph that continues on the next page is split in two. Scanned PDFs are not supported.
 
 ## Dataset and license

@@ -1,8 +1,11 @@
 """
 Finds risks in clauses: a trained model for six labels, rules for the rest.
 
+The other four labels always use the rules in access_rules.py. Without a model,
+the older rules in label_suggester.py cover the model's six labels.
+
 The model file is not in the repository because of the dataset's license.
-Without it, the rules cover all labels. See "Train the model" in the README.
+See "Train the model" in the README.
 """
 
 import json
@@ -19,6 +22,7 @@ from backend.annotation.label_suggester import (
     suggest_labels,
 )
 from backend.preprocess.clause_splitter import split_into_sentences
+from backend.services.access_rules import ACCESS_RULES, matched_access
 from backend.services.sharing_negation import sharing_is_denied
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,7 +90,10 @@ def detector_status() -> dict:
 
 
 def matched_keyword(label: str, text: str) -> str | None:
-    """The first keyword that makes the rules report `label`."""
+    """The first words that make the rules report `label`."""
+
+    if label in ACCESS_RULES:
+        return matched_access(label, text)
 
     for segment in SEGMENT.split(text.lower().replace("\u2019", "'")):
         for match in PATTERNS[label].finditer(segment):
@@ -94,6 +101,14 @@ def matched_keyword(label: str, text: str) -> str | None:
                 return match.group()
 
     return None
+
+
+def rule_labels(clause: str) -> list[str]:
+    """Labels the rules find, including those the model may cover."""
+
+    return [
+        label for label in suggest_labels(clause) if label in load_cutoffs()
+    ] + [label for label in ACCESS_RULES if matched_access(label, clause)]
 
 
 def rule_finding(label: str, clause: str) -> dict:
@@ -157,7 +172,7 @@ def detect(clauses: list[str]) -> list[list[dict]]:
 
         findings = findings + [
             rule_finding(label, clause)
-            for label in suggest_labels(clause)
+            for label in rule_labels(clause)
             if label not in model_labels
         ]
 

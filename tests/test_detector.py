@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from backend.annotation.label_suggester import RULES, suggest_labels
 from backend.app import app
 from backend.services import detector
+from backend.services.access_rules import ACCESS_RULES
 from backend.services.detector import SHARING_NOTE, detect, load_cutoffs, load_model
 
 CLAUSE = (
@@ -54,11 +55,9 @@ def analyze(text):
     return response.json()["data"]
 
 
-def test_model_covers_six_labels_and_rules_the_other_six():
+def test_model_covers_six_labels_and_rules_the_other_four():
     assert len(load_cutoffs()) == 6
-    assert set(RULES) - set(load_cutoffs()) == {
-        "camera", "microphone", "contacts", "photos", "storage", "clipboard",
-    }
+    assert set(ACCESS_RULES) == {"camera", "microphone", "contacts", "photos"}
 
 
 def test_model_and_rule_findings(fake_model):
@@ -101,7 +100,7 @@ def test_without_a_usable_model_rules_do_everything(model_path, content, reason)
     if content:
         model_path.write_bytes(content)
 
-    text = "We use cookies and your location.\n\nWe may read your clipboard."
+    text = "We use cookies and your location.\n\nWe may use your camera."
     data = analyze(text)
     alerts = [a for r in data["results"] for a in r["alerts"]]
 
@@ -109,10 +108,10 @@ def test_without_a_usable_model_rules_do_everything(model_path, content, reason)
     assert data["detector"]["reason"] == reason
     assert "keyword rules" in data["detector"]["message"]
     assert [r["labels"] for r in data["results"]] == [
-        ["location", "cookies"], ["clipboard"],
+        ["location", "cookies"], ["camera"],
     ]
     assert {a["detected_by"] for a in alerts} == {"rule"}
-    assert [a["keyword"] for a in alerts] == ["location", "cookies", "clipboard"]
+    assert [a["keyword"] for a in alerts] == ["location", "cookies", "camera"]
 
 
 def test_model_from_another_sklearn_version_is_not_used(model_path):
@@ -150,7 +149,7 @@ def test_empty_text_has_no_findings(fake_model):
     assert analyze("Privacy Policy")["results"] == []
 
 
-@pytest.mark.parametrize("label", RULES)
+@pytest.mark.parametrize("label", load_cutoffs())
 def test_every_rule_finding_has_a_keyword_and_sentence(label, model_path):
     for keyword in RULES[label]:
         clause = f"Hello there. We use {keyword} here."

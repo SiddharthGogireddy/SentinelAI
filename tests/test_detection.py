@@ -3,9 +3,11 @@ import pytest
 import requests
 from fastapi.testclient import TestClient
 
-from backend.annotation.label_suggester import RULES, suggest_labels
+from backend.annotation.label_suggester import suggest_labels
 from backend.app import app
 from backend.risk.risk_levels import RISK_DATABASE
+from backend.services.access_rules import ACCESS_RULES
+from backend.services.detector import load_cutoffs
 from backend.services.pdf_highlighter import highlight_pdf
 
 
@@ -25,12 +27,13 @@ def test_labels(clause, expected):
 
 
 def test_every_label_has_an_alert():
-    assert set(RULES) <= set(RISK_DATABASE)
+    assert set(RISK_DATABASE) == set(load_cutoffs()) | set(ACCESS_RULES)
+    assert len(RISK_DATABASE) == 10
 
 
 def test_analyze_endpoint():
     response = TestClient(app).post(
-        "/api/analyze", json={"text": "We may access your clipboard."}
+        "/api/analyze", json={"text": "We may access your camera."}
     )
     assert response.json()["data"]["summary"]["high"] == 1
 

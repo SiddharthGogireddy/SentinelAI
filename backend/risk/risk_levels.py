@@ -47,22 +47,6 @@ RISK_DATABASE = {
         "evidence": None
     },
 
-    "storage": {
-        "level": "Medium",
-        "title": "File and Storage Access",
-        "message": "The application may access files you store or upload.",
-        "recommendation": "Avoid uploading sensitive files.",
-        "evidence": None
-    },
-
-    "clipboard": {
-        "level": "High",
-        "title": "Clipboard Access",
-        "message": "The application may read text you copy or paste.",
-        "recommendation": "Avoid copying passwords while using the app.",
-        "evidence": None
-    },
-
     "analytics": {
         "level": "Low",
         "title": "Usage Analytics",
