@@ -1,6 +1,26 @@
 import { Shield } from "lucide-react";
 import { explainRisk } from "../services/api";
 import { useState } from "react";
+
+// The clause, with its most relevant sentence marked.
+function Evidence({ text, highlight }) {
+    const start = highlight ? text.indexOf(highlight) : -1;
+
+    if (start < 0) return text;
+
+    const end = start + highlight.length;
+
+    return (
+        <>
+            {text.slice(0, start)}
+            <mark className="rounded bg-emerald-400/25 px-0.5 text-white">
+                {text.slice(start, end)}
+            </mark>
+            {text.slice(end)}
+        </>
+    );
+}
+
 function RiskList({ results, uploadedPDF, onDownload }) {
     const [explanations, setExplanations] = useState({});
     const [loadingExplanation, setLoadingExplanation] = useState({});
@@ -133,6 +153,21 @@ function RiskList({ results, uploadedPDF, onDownload }) {
                                     <p className="text-sm text-slate-400">
                                         {alert.message}
                                     </p>
+
+                                    <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
+                                        <span
+                                            className={`rounded-full px-2 py-0.5 font-semibold ${
+                                                alert.detected_by === "model"
+                                                    ? "bg-cyan-500/20 text-cyan-300"
+                                                    : "bg-slate-500/20 text-slate-300"
+                                            }`}
+                                        >
+                                            {alert.detected_by === "model" ? "Model" : "Rule"}
+                                        </span>
+                                        {alert.detected_by === "model"
+                                            ? `Model score ${alert.score.toFixed(2)}`
+                                            : `Matched keyword "${alert.keyword}"`}
+                                    </p>
                                 </div>
 
                             </div>
@@ -157,9 +192,18 @@ function RiskList({ results, uploadedPDF, onDownload }) {
                                     Evidence
                                 </p>
 
-                                <p className="text-sm italic text-slate-300">
-                                    "{alert.evidence}"
+                                <p className="whitespace-pre-line text-sm italic text-slate-300">
+                                    &quot;<Evidence
+                                        text={alert.evidence}
+                                        highlight={alert.highlight}
+                                    />&quot;
                                 </p>
+
+                                {alert.note && (
+                                    <p className="mt-3 text-sm text-yellow-200">
+                                        {alert.note}
+                                    </p>
+                                )}
                             </div>
                         )}
                         {result.page && (

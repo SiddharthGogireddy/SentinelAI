@@ -1,6 +1,6 @@
 import pytest
 
-from ai.evaluation.sharing_negation import sharing_is_denied
+from backend.services.sharing_negation import sharing_is_denied
 
 
 @pytest.mark.parametrize("clause, denied", [

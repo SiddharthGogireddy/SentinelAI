@@ -17,6 +17,7 @@ function Dashboard() {
         low: 0,
     });
     const [uploadedPDF, setUploadedPDF] = useState(null);
+    const [detector, setDetector] = useState(null);
     
     
     async function handleAnalyze() {
@@ -28,6 +29,7 @@ function Dashboard() {
         const response = await analyzeText(text);
         console.log(response);
         setUploadedPDF(null);
+        setDetector(response.data.detector);
         setResults(response.data.results);
         setSummary(response.data.summary);
 
@@ -47,6 +49,7 @@ function Dashboard() {
             const response = await uploadPDF(file);
             console.log(JSON.stringify(response, null, 2));
             setUploadedPDF(file);
+            setDetector(response.data.detector);
             setResults(response.data.results);
             setSummary(response.data.summary);
             
@@ -93,6 +96,7 @@ function Dashboard() {
         const response = await analyzeURL(url);
 
         setUploadedPDF(null);
+        setDetector(response.data.detector);
         setResults(response.data.results);
         setSummary(response.data.summary);
 
@@ -140,6 +144,22 @@ function Dashboard() {
     setUrl={setUrl}
     onURLAnalyze={handleURL}
 />
+
+                    {detector?.message && (
+                        <div
+                            role="status"
+                            className="
+                                rounded-2xl
+                                border border-yellow-500/30
+                                bg-yellow-500/10
+                                p-4
+                                text-sm
+                                text-yellow-200
+                            "
+                        >
+                            {detector.message}
+                        </div>
+                    )}
 
                     <SummaryCards summary={summary} />
 

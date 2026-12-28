@@ -23,7 +23,7 @@ from ai.evaluation import data, metrics
 from ai.evaluation.data import LABELS
 from ai.evaluation.models import build_tfidf
 from backend.preprocess.clause_splitter import split_into_sentences
-from ai.evaluation.sharing_negation import sharing_is_denied
+from backend.services.sharing_negation import sharing_is_denied
 
 HERE = Path(__file__).parent
 SHARING = LABELS.index("third_party_sharing")

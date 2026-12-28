@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.api.upload import router as upload_router
@@ -5,9 +7,20 @@ from backend.api.explain import router as explain_router
 from backend.api.highlight import router as highlight_router
 from backend.api.analyze import router as analyze_router
 from backend.api.url import router as url_router
+from backend.services.detector import load_model
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Loading takes a few seconds, so do it before the first request.
+    load_model()
+    yield
+
+
 app = FastAPI(
     title="SentinelAI API",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 # Allow frontend/browser extension
