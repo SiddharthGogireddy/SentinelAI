@@ -1,9 +1,12 @@
+import fitz
 import pytest
+import requests
 from fastapi.testclient import TestClient
 
 from backend.annotation.label_suggester import RULES, suggest_labels
 from backend.app import app
 from backend.risk.risk_levels import RISK_DATABASE
+from backend.services.pdf_highlighter import highlight_pdf
 
 
 @pytest.mark.parametrize("clause, expected", [
@@ -42,3 +45,41 @@ def test_explain_endpoint(monkeypatch):
         "/api/explain", json={"clause": "x", "labels": ["camera"]}
     )
     assert response.json()["explanation"] == "ok"
+
+
+@pytest.mark.parametrize("error, status, message", [
+    (requests.ConnectionError, 503, "isn't running"),
+    (requests.ReadTimeout, 504, "too long"),
+    (requests.HTTPError, 502, "model is installed"),
+])
+def test_explain_reports_ollama_problems(monkeypatch, error, status, message):
+    def fail(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr("requests.post", fail)
+    response = TestClient(app).post(
+        "/api/explain", json={"clause": "x", "labels": ["camera"]}
+    )
+    assert response.status_code == status
+    assert message in response.json()["detail"]
+
+
+def test_pdf_highlights_only_risks_in_the_most_serious_color(tmp_path):
+    texts = ["Cookies and camera.", "Nothing here.", "Only cookies."]
+    document = fitz.open()
+    page = document.new_page()
+    for i, text in enumerate(texts):
+        page.insert_text((50, 50 + 40 * i), text)
+    document.save(tmp_path / "in.pdf")
+
+    levels = [["Low", "High"], [], ["Low"]]
+    highlight_pdf(tmp_path / "in.pdf", tmp_path / "out.pdf", [
+        {"clause": text, "page": 1, "alerts": [{"level": x} for x in level]}
+        for text, level in zip(texts, levels)
+    ])
+
+    page = fitz.open(tmp_path / "out.pdf")[0]
+    marked = [
+        (page.get_textbox(a.rect).strip(), tuple(a.colors["stroke"])) for a in page.annots()
+    ]
+    assert marked == [(texts[0], (1, 0, 0)), (texts[2], (0, 1, 0))]
